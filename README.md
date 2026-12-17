@@ -1,14 +1,16 @@
 # Notes2Cards: Telegram bot that turns highlighted notes into flashcards
 
-Send a photo of your notes. The bot finds the words you highlighted, pairs each target-language word with its English meaning (and writes the missing side if you highlighted only one, marked 🤖), lets you fix the list, and adds the cards to **one growing file per language**: `Swedish_cards.csv` and an Anki-ready `Swedish_cards.txt`. After each save you get the full, updated file back.
+Send a photo of your notes. The bot finds the words you highlighted, pairs each target-language word with its English meaning (and writes the missing side if you highlighted only one, marked 🤖), lets you fix the list, and adds the cards to file per language makred 'TargetLanguage_cards.csv`. i.e. the file gets updated each time instead of creating a new file with only current words.
+An Anki-ready `Swedish_cards.txt`. After each save you get the full, updated file back.
 
 Languages: Swedish (default), French, Arabic, Russian.
 
 ## Where things run
 
-The code runs **on your tablet**; Telegram only carries the messages. Nothing is uploaded to Telegram.
+The code runs on your laptop or android; Telegram is only used to carry the messages. This means that the bot needs to be started before Telegram can do the notes to list conversion. For a always-on solution cloud server is needed.
+a. If android is being used. Download Andronix and use Vscode in it.
 
-| 🖥️ Andronix terminal | 📱 Telegram, in your bot's chat |
+| 🖥️ Terminal | 📱 Telegram, in your bot's chat |
 | --- | --- |
 | Setup and `python bot.py` (keep it running) | `/start`, `/lang fr`, `/export` … and your photos |
 | Ctrl+C stops the bot | Works only while `python bot.py` is running |
@@ -38,7 +40,7 @@ In the preview, ▢ means the pair came from your shape, → means reading order
 - `/clear` (or `/delete`), then pick a language, gives two choices: **Keep a backup** renames the file (e.g. `Swedish_cards_cleared_2026-12-16.csv`) and starts a fresh one; **Delete for good** removes the cards, the file and old backups for that language.
 - Telegram can't edit a file already on your phone, so each save sends a new copy with the same name. Use the newest one.
 
-## Setup (tablet with Andronix Ubuntu, or any computer)
+## Setup (with Andronix Ubuntu, or any computer)
 
 In 🖥️ the terminal (in Andronix you're usually root, so no `sudo`; add it if you get "Permission denied"):
 
